@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Google Login</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: #fff;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 30px 25px;
+      border-radius: 16px;
+      text-align: center;
+      width: 320px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+    }
+
+    .logo {
+      width: 50px;
+      height: 50px;
+      margin: 0 auto 15px;
+      background: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      color: #111;
+    }
+
+    h2 {
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 14px;
+      opacity: 0.8;
+    }
+
+    .spinner {
+      margin: 20px auto 0;
+      width: 30px;
+      height: 30px;
+      border: 3px solid rgba(255, 255, 255, 0.2);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .error {
+      color: #ff6b6b;
+      font-size: 13px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card" id="card">
+    <div class="logo">G</div>
+    <h2>Google Authentication</h2>
+    <p>Redirecting you securely...</p>
+    <div class="spinner"></div>
+  </div>
+</body>
+<script>
+    (
+        async () => {
+            try {
+                const response = await fetch("<%= betterAuthUrl %>/api/auth/sign-in/social", {
+                    method : "POST",
+                    headers : {
+                        "Content-Type" : "application/json"
+                    },
+                    credentials : "include",
+                    body: JSON.stringify({
+                        provider : "google",
+                        callbackURL: "<%= callbackURL %>"
+                    })
+                })
+
+                const data = await response.json();
+
+                if(data.url){
+                    window.location.href = data.url
+                }else{
+                    document.body.innerHTML = `<div>
+                    <p>
+                        Error Occurred While Redirecting To Google. Please Try Again Later.
+                    </p>
+                    </div>`
+                }
+            } catch (error) {
+                document.body.innerHTML = `<div>
+                    <p>
+                        Error Occurred While Redirecting To Google. Please Try Again Later.
+                        ${error.message}
+                    </p>
+                    </div>`
+            }
+        }
+    )()
+</script>
+</html>
