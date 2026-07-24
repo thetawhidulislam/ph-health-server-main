@@ -96,7 +96,7 @@ const deletePatient = async (id: string) => {
     });
   });
 
-  return { message: "Patient deleted successfully done" };
+  return { message: "Patient deleted successfully" };
 };
 
 const updateMyProfile = async (user: IRequestUser, payload: IUpdatePatientProfilePayload) => {
