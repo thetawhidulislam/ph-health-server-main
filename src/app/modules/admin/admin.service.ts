@@ -164,7 +164,7 @@ const changeUserStatus = async (
   if (userStatus === UserStatus.DELETED) {
     throw new AppError(
       status.BAD_REQUEST,
-      "You cannot set user status to deleted. To delete a user, you have to use role specific delete api. For example, to delete an doctor user, you have to use delete doctor api which will set the user status to deleted and also set isDeleted to true and also delete the user session and account",
+      "You cannot set user status to deleted. To delete a user, you have to use role specific delete api. For example, to delete an doctor user, you have to use delete doctor api which will set the user status to deleted and also set isDeleted to true and also delete the user session and accounts",
     );
   }
 
